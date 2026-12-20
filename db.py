@@ -1,0 +1,34 @@
+import sqlite3 # python's build in database tool
+
+DATABASE = "jobs.db" # storing name in global variable so it can be changed 
+
+# opens database, creating a file if it does not exist
+def get_connection():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    conn = get_connection()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS applications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            company TEXT NOT NULL,
+            role TEXT NOT NULL,
+            job_type TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Applied',
+            date_applied TEXT,
+            application_deadline TEXT,
+            location TEXT,
+            link TEXT,
+            notes TEXT
+        )
+""")
+    conn.commit()
+    conn.close()
+
+
+if __name__ == "__main__":
+    init_db()
+    print("Database ready.")
