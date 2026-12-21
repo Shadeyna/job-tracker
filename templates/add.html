@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Application</title>
+</head>
+<body>
+    <h1>Add Application</h1>
+
+    <form method="POST" action="/add">
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" required>
+
+        <label for="role">Role</label>
+        <input type="text" id="role" name="role" required>
+
+        <label for="job_type">Job Type</label>
+        <select id="job_type" name="job_type">
+            <option>Internship</option>
+            <option>Part-Time</option>
+            <option>Full-Time</option>
+        </select>
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option>Wishlist</option>
+            <option selected>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+
+        <label for="date_applied">Date Applied</label>
+        <input type="date" id="date_applied" name="date_applied">
+
+        <label for="application_deadline">Deadline</label>
+        <input type="date" id="application_deadline" name="application_deadline">
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location">
+
+        <label for="link">Job posting link</label>
+        <input type="url" id="link" name="link">
+
+        <label for="notes">Note</label>
+        <textarea id="notes" name="notes"></textarea>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="/">Back to list</a></p>
+</body>
+</html>
