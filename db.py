@@ -29,6 +29,44 @@ def init_db():
     conn.close()
 
 
+def add_application(company, role, job_type, status, date_applied, application_deadline, location, link, notes):
+    conn = get_connection()
+    conn.execute(
+        """
+        INSERT INTO applications
+        (company, role, job_type, status, date_applied, application_deadline, location, link, notes)
+        VALUES (?,?,?,?,?,?,?,?,?)
+        """,
+        (company, role, job_type, status, date_applied, application_deadline, location, link, notes),
+    )
+    conn.commit()
+    conn.close()
+
+
+
+def delete_application(app_id):
+    conn = get_connection()
+    conn.execute(
+        """
+        DELETE FROM applications
+        WHERE id = ?
+        """,
+        (app_id,),
+    )
+    conn.commit()
+    conn.close()
+
+
+
+def get_all_applications():
+    conn = get_connection()
+    rows = conn.execute("SELECT * FROM applications ORDER BY id DESC").fetchall()
+    conn.close()
+    return rows
+
+
+
+
 if __name__ == "__main__":
     init_db()
     print("Database ready.")
