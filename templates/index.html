@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+</head>
+<body>
+    <h1>My Applications</h1>
+
+    {% if applications %}
+    <table>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Applied</th>
+            <th>Deadline</th>
+        </tr>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app["company"] }}</td>
+            <td>{{ app["role"] }}</td>
+            <td>{{ app["job_type"] }}</td>
+            <td>{{ app["status"] }}</td>
+            <td>{{ app["date_applied"] }}</td>
+            <td>{{ app["application_deadline"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No applications yet.</p>
+    {% endif %}
+</body>
+</html>
