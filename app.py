@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from db import init_db, get_all_applications, add_application
+from db import init_db, get_all_applications, add_application, delete_application
 
 app = Flask(__name__)
 init_db()
@@ -26,6 +26,10 @@ def add():
         return redirect(url_for("home"))
     return render_template("add.html")
 
+@app.route("/delete/<int:app_id>", methods=["POST"])
+def delete(app_id):
+    delete_application(app_id)
+    return redirect(url_for("home"))
 
 
 if __name__ == "__main__":

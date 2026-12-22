@@ -18,6 +18,7 @@
             <th>Status</th>
             <th>Applied</th>
             <th>Deadline</th>
+            <th>Actions</th>
         </tr>
         {% for app in applications %}
         <tr>
@@ -27,6 +28,11 @@
             <td>{{ app["status"] }}</td>
             <td>{{ app["date_applied"] }}</td>
             <td>{{ app["application_deadline"] }}</td>
+            <td>
+                <form method="POST" action="/delete/{{ app['id'] }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
