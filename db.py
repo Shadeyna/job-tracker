@@ -66,6 +66,26 @@ def get_all_applications():
 
 
 
+def get_application(app_id):
+    conn = get_connection()
+    row = conn.execute("SELECT * FROM applications WHERE id = ?", (app_id,),).fetchone()
+    conn.close()
+    return row
+
+
+
+def update_application(app_id, company, role, job_type, status, date_applied, application_deadline, location, link, notes):
+    conn = get_connection()
+    conn.execute(
+        """
+        UPDATE applications
+        SET company = ?, role = ?, job_type = ?, status = ?, date_applied = ?, application_deadline = ?, location = ?, link = ?, notes = ?
+        WHERE id = ?
+        """,
+        (company, role, job_type, status, date_applied, application_deadline, location, link, notes, app_id),
+    )
+    conn.commit()
+    conn.close()
 
 if __name__ == "__main__":
     init_db()
