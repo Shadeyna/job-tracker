@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from db import init_db, get_all_applications, add_application, delete_application
+from db import init_db, get_all_applications, add_application, delete_application, get_application, update_application
 
 app = Flask(__name__)
 init_db()
@@ -30,6 +30,29 @@ def add():
 def delete(app_id):
     delete_application(app_id)
     return redirect(url_for("home"))
+
+@app.route("/edit/<int:app_id>", methods=["GET", "POST"])
+def edit(app_id):
+    row = get_application(app_id)
+    if row is None:
+        return "Not found", 404
+
+    if request.method == "POST":
+        update_application(
+            app_id,
+            request.form["company"],
+            request.form["role"],
+            request.form["job_type"],
+            request.form["status"],
+            request.form["date_applied"],
+            request.form["application_deadline"],
+            request.form["location"],
+            request.form["link"],
+            request.form["notes"],
+        )
+        return redirect(url_for("home"))
+
+    return render_template("edit.html", application=row)
 
 
 if __name__ == "__main__":

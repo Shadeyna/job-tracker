@@ -29,6 +29,8 @@
             <td>{{ app["date_applied"] }}</td>
             <td>{{ app["application_deadline"] }}</td>
             <td>
+                <a href="/edit/{{ app['id'] }}">Edit</a> 
+            
                 <form method="POST" action="/delete/{{ app['id'] }}">
                     <button type="submit">Delete</button>
                 </form>
