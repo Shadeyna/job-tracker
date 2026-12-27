@@ -3,6 +3,10 @@
     --text: #d6e4da;
     --accent: #00e676;
     --accent-hover: #5dffa8;
+    --surface: #101612; /*table background*/
+    --border: #1e2a22; 
+    --muted: #7f9a88; /*for softer text*/
+    --danger: #ff4d5a; /*for destructuve actions*/
 }
 
 body {
@@ -22,4 +26,46 @@ a {
 
 a:hover {
     color: var(--accent-hover);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+th,
+td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--accent);
+}
+
+tr:hover td {
+    background: var(--bg); /* darkens the row the mouse is hovering over */
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 4px;
+    padding: 4px 12px;
+}
+
+button:hover {
+    background: var(--danger);
+    color: var(--bg);
+}
+
+td form {
+    display: inline;
+    margin-left: 10px;
 }
