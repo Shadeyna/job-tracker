@@ -1,5 +1,25 @@
-body{
-    background: #0a0e0a; 
-    color: #d6e4da; /*text colour*/
+:root {
+    --bg: #0a0e0a;
+    --text: #d6e4da;
+    --accent: #00e676;
+    --accent-hover: #5dffa8;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
     font-family: Consolas, "Courier New", monospace;
+    padding: 2rem;
+}
+
+h1 {
+    color: var(--accent);
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-hover);
 }
