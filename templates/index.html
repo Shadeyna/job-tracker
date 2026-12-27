@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> <!--linking stylesheet-->
 </head>
 <body>
     <h1>My Applications</h1>
     <p><a href="/add">+ Add application</a></p>
 
-    {% if applications %}
+    {% if applications %} <!--condition: show this part only if there is data-->
     <table>
         <tr>
             <th>Company</th>
@@ -20,9 +21,9 @@
             <th>Deadline</th>
             <th>Actions</th>
         </tr>
-        {% for app in applications %}
+        {% for app in applications %} <!--Loop: repeat this chunk of code once per application-->
         <tr>
-            <td>{{ app["company"] }}</td>
+            <td>{{ app["company"] }}</td> <!--print: drop one value into the page eg <td> Google </td>-->
             <td>{{ app["role"] }}</td>
             <td>{{ app["job_type"] }}</td>
             <td>{{ app["status"] }}</td>
