@@ -6,7 +6,7 @@
 
 <h1>Edit Application</h1>
 
-<form method="POST" action="/edit/{{ application['id'] }}">
+<form class="form" method="POST" action="/edit/{{ application['id'] }}">
     <label for="company">Company</label>
     <input type="text" id="company" name="company" value="{{ application['company'] }}" required>
 

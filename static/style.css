@@ -7,6 +7,7 @@
     --border: #1e2a22; 
     --muted: #7f9a88; /*for softer text*/
     --danger: #ff4d5a; /*for destructuve actions*/
+    color-scheme: dark;
 }
 
 body {
@@ -68,4 +69,56 @@ button:hover {
 td form {
     display: inline;
     margin-left: 10px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 520px;
+}
+
+.form label {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form button {
+    margin-top: 18px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+    font-weight: bold;
+}
+
+.form button:hover {
+    background: var(--accent-hover);
+    color: var(--bg);
 }
