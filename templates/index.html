@@ -23,7 +23,7 @@
         <td>{{ app["company"] }}</td> <!--print: drop one value into the page eg <td> Google </td>-->
         <td>{{ app["role"] }}</td>
         <td>{{ app["job_type"] }}</td>
-        <td>{{ app["status"] }}</td>
+        <td><span class="badge badge-{{ app['status']|lower }}">{{ app['status'] }}</span></td>
         <td>{{ app["date_applied"] }}</td>
         <td>{{ app["application_deadline"] }}</td>
         <td>
