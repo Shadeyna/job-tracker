@@ -9,8 +9,48 @@
     --surface: #101612; /*table background*/
     --border: #1e2a22; 
     --muted: #7f9a88; /*for softer text*/
-    --danger: #ff4d5a; /*for destructuve actions*/
+    --danger: #ff2a38; /*for destructuve actions*/
     color-scheme: dark;
+}
+
+[data-theme="cyan"] {
+    --bg: #0a0e14;
+    --surface: #0f1620;
+    --border: #1c2a3a;
+    --text: #d5e2ee;
+    --muted: #7e93a8;
+    --accent: #22d3ee;
+    --accent-hover: #7be8f8;
+}
+
+[data-theme="red"] {
+    --bg: #0d0a0a;
+    --surface: #161010;
+    --border: #2a1c1c;
+    --text: #e6dada;
+    --muted: #9a8585;
+    --accent: #ff3b4e;
+    --accent-hover: #ff7a85;
+}
+
+[data-theme="pink"] {
+    --bg: #0e0a0d;
+    --surface: #181016;
+    --border: #2e1c29;
+    --text: #ecdde6;
+    --muted: #a58898;
+    --accent: #ef368f;
+    --accent-hover: #ff8cc6;
+}
+
+[data-theme="purple"] {
+    --bg: #0b0914;
+    --surface: #130f1f;
+    --border: #251d3a;
+    --text: #e4def2;
+    --muted: #9a90b5;
+    --accent: #a970ff;
+    --accent-hover: #c9a4ff;
 }
 
 body {
@@ -139,3 +179,22 @@ td form {
 .badge-interview { color: #ffc44d; }
 .badge-offer { color: #4ade80; }
 .badge-rejected { color: #ff7a85; }
+
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.topbar select {
+    padding: 4px 8px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+}

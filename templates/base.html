@@ -7,6 +7,19 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    {% block content %}{% endblock %}  
+    <div class="topbar">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select">
+            <option value="green">Terminal Green</option>
+            <option value="cyan">Cyber Cyan</option>
+            <option value="red">Killswitch Red</option>
+            <option value="pink">Sakura Pink</option>
+            <option value="purple">Retro Purple</option>
+        </select>
+    </div>
+
+    {% block content %}{% endblock %}
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
