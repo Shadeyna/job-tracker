@@ -9,3 +9,13 @@ select.addEventListener("change", function () { // when the colour changes run t
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
 });
+
+const deleteForms = document.querySelectorAll(".delete-form");
+
+deleteForms.forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        if(!confirm("Delete this application?")) {
+        event.preventDefault()
+    }
+    });
+});
